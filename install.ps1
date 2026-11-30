@@ -21,7 +21,7 @@ if (-not (Test-Path $DestDir)) {
     New-Item -ItemType Directory -Path $DestDir -Force | Out-Null
 }
 
-$skills = @("frontend-design", "loop-governor", "grounding-verifier", "frontier-harness", "chaos-breaker")
+$skills = @("frontend-design", "loop-governor", "grounding-verifier", "frontier-harness", "chaos-breaker", "search-harness", "tui-harness")
 
 foreach ($skill in $skills) {
     $srcPath = Join-Path $SourceDir $skill

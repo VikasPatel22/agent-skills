@@ -17,7 +17,7 @@ fi
 echo "Deploying Agent Skills to $DEST_DIR..."
 mkdir -p "$DEST_DIR"
 
-for skill in frontend-design loop-governor grounding-verifier frontier-harness chaos-breaker; do
+for skill in frontend-design loop-governor grounding-verifier frontier-harness chaos-breaker search-harness tui-harness; do
     if [ -d "$SOURCE_DIR/$skill" ]; then
         echo "  -> Copying $skill..."
         cp -r "$SOURCE_DIR/$skill" "$DEST_DIR/"
