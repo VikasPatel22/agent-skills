@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bespoke Component Showcase — Human-Designed Spec</title>
+<style>
+:root {
+  --bg: #F8F9FA;
+  --surface: #FFFFFF;
+  --text: #16232E;
+  --text-muted: #5C7080;
+  --border: #DCE3E8;
+  --accent: #E88D63;
+  --accent-hover: #D27349;
+  --accent-contrast: #FFFFFF;
+  --focus-ring: #E88D63;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #10171D;
+    --surface: #16232E;
+    --text: #ECEFF2;
+    --text-muted: #8EA0AF;
+    --border: rgba(255, 255, 255, 0.08);
+    --accent: #E88D63;
+    --accent-hover: #F29E77;
+    --accent-contrast: #10171D;
+  }
+}
+
+body {
+  margin: 0;
+  padding: 48px 24px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+}
+
+.card {
+  max-width: 580px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 32px;
+  box-shadow: 0 1px 2px rgba(22, 35, 46, 0.04), 0 8px 24px rgba(22, 35, 46, 0.06);
+}
+
+h2 {
+  margin: 0 0 12px 0;
+  font-size: 1.5rem;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0 0 24px 0;
+  color: var(--text-muted);
+  max-width: 55ch;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-box {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+}
+
+.stat-val {
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 150ms var(--ease), transform 150ms var(--ease);
+}
+
+.btn:hover { background: var(--accent-hover); }
+.btn:active { transform: scale(0.98); }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+  <div class="card">
+    <h2>Autonomous Governor Metrics</h2>
+    <p>Real-time execution telemetry and anti-thrashing circuit status under high-frequency tool invocations.</p>
+    
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-val">24.3 μs</div>
+        <div class="stat-label">P50 Step Latency</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">4,693</div>
+        <div class="stat-label">Throughput (ops/sec)</div>
+      </div>
+    </div>
+
+    <button type="button" class="btn">Inspect Cluster State</button>
+  </div>
+</body>
+</html>
